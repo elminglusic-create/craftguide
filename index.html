@@ -1,1 +1,515 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CraftGuide</title>
+<style>
+:root{
+--bg:#101610;--panel:#1b261d;--panel2:#243328;
+--green:#83df62;--text:#f2f7ef;--muted:#a9b8a8;
+--border:#354737;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;
+}
+header{
+padding:22px 6%;display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid var(--border);
+}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:var(--green)}
+header small{color:var(--muted)}
+main{max-width:1150px;margin:auto;padding:25px}
+.hero{
+padding:45px 35px;border-radius:22px;
+background:linear-gradient(120deg,#294b2b,#18271c);
+margin-bottom:25px;
+}
+.hero h1{font-size:48px;margin:12px 0}
+.hero h1 span{color:var(--green)}
+.hero p{color:#c3d1c0;line-height:1.6;max-width:600px}
+.search{
+width:100%;max-width:500px;padding:15px;
+border-radius:12px;border:1px solid var(--border);
+background:#101a12;color:white;outline:none;
+}
+.progress{
+background:var(--panel);padding:20px;
+border-radius:15px;margin-bottom:30px;
+}
+.progress-top{display:flex;justify-content:space-between}
+.bar{height:9px;background:#101610;border-radius:10px;margin-top:12px;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--green);transition:.3s}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.filter{
+background:var(--panel);border:1px solid var(--border);
+color:var(--muted);padding:10px 15px;border-radius:20px;
+cursor:pointer;
+}
+.filter.active{background:#355333;color:white}
+.grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.card{
+background:var(--panel);border:1px solid var(--border);
+border-radius:16px;overflow:hidden;transition:.2s;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--green)}
+.art{
+height:120px;background:linear-gradient(135deg,#355639,#1a2c20);
+display:grid;place-items:center;font-size:53px;
+}
+.card-content{padding:18px}
+.card h3{margin:12px 0}
+.card p{color:var(--muted);font-size:13px;line-height:1.5;min-height:40px}
+.tag{color:var(--green);font-size:11px;text-transform:uppercase}
+.card button{
+background:var(--green);border:0;padding:11px;
+border-radius:9px;font-weight:bold;width:100%;cursor:pointer;
+}
+.done{color:var(--green);font-size:12px;margin-bottom:10px}
+.overlay{
+display:none;position:fixed;inset:0;background:#000d;
+overflow-y:auto;padding:20px;z-index:5;
+}
+.overlay.show{display:block}
+.lesson{
+max-width:800px;margin:25px auto;background:var(--panel);
+border:1px solid var(--border);border-radius:18px;overflow:hidden;
+}
+.lesson-head{
+padding:25px;background:linear-gradient(120deg,#315633,#1b2c20);
+display:flex;justify-content:space-between;
+}
+.lesson-head h2{font-size:28px;margin:10px 0}
+.close{
+background:#ffffff20;color:white;border:0;
+border-radius:9px;font-size:25px;width:40px;height:40px;cursor:pointer;
+}
+.lesson-body{padding:25px}
+.step{
+display:flex;gap:15px;padding:17px 0;
+border-bottom:1px solid var(--border);
+}
+.number{
+background:#345334;color:var(--green);
+width:32px;height:32px;flex-shrink:0;
+display:grid;place-items:center;border-radius:9px;font-weight:bold;
+}
+.step h3{margin:3px 0 8px}
+.step p{color:var(--muted);line-height:1.6;margin:0;font-size:14px}
+.complete{
+margin-top:22px;padding:16px;background:var(--panel2);
+border-radius:12px;display:flex;gap:12px;align-items:center;
+}
+.complete input{accent-color:var(--green);width:18px;height:18px}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.actions button{
+padding:13px;border:0;border-radius:10px;cursor:pointer;font-weight:bold;
+}
+.back{background:var(--panel2);color:white}
+.next{background:var(--green);color:#142313}
+footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){
+.grid{grid-template-columns:1fr}
+.hero h1{font-size:36px}
+main{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">⛏ Craft<span>Guide</span></div>
+<small id="headerProgress">0 / 18 completed</small>
+</header>
+
+<main>
+
+<section class="hero">
+<div style="color:var(--green)">YOUR COMPLETE SURVIVAL JOURNEY</div>
+<h1>From <span>Nothing</span><br>to Elytra.</h1>
+<p>Learn everything step by step. Start with your first wooden tools and work your way towards defeating the Ender Dragon and getting your Elytra.</p>
+<input class="search" id="search" placeholder="Search tutorials...">
+</section>
+
+<section class="progress">
+<div class="progress-top">
+<b>Your Journey</b>
+<strong id="percentage">0%</strong>
+</div>
+<div class="bar"><div id="bar"></div></div>
+<p id="progressText" style="color:var(--muted);font-size:13px">Start your adventure!</p>
+</section>
+
+<h2>All Tutorials</h2>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+
+</main>
+
+<footer>CraftGuide | Minecraft Survival Guide</footer>
+
+<div class="overlay" id="overlay">
+<div class="lesson">
+<div class="lesson-head">
+<div>
+<div id="lessonCategory" style="color:var(--green)"></div>
+<h2 id="lessonTitle"></h2>
+<div id="lessonTime"></div>
+</div>
+<button class="close" onclick="closeLesson()">×</button>
+</div>
+
+<div class="lesson-body">
+<div id="steps"></div>
+
+<label class="complete">
+<input type="checkbox" id="completeCheck" onchange="toggleComplete()">
+I completed this tutorial!
+</label>
+
+<div class="actions">
+<button class="back" onclick="closeLesson()">Back</button>
+<button class="next" onclick="nextTutorial()">Next Tutorial →</button>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const tutorials = [
+{
+id:"day",title:"Your First Survival Day",category:"Survival",
+icon:"🌲",time:"8 min",difficulty:"Beginner",
+desc:"Start a new world and survive your first night.",
+steps:[
+["Collect wood","Find a tree and break logs. Turn logs into planks."],
+["Craft basic tools","Make a crafting table, sticks and a wooden pickaxe."],
+["Collect stone","Mine cobblestone and craft stone tools."],
+["Find food","Collect food from animals or nearby crops."],
+["Build shelter","Make a small house before nighttime. Add torches and a door."]
+]},
+{
+id:"stone",title:"Stone Tools and Base",category:"Survival",
+icon:"🪨",time:"8 min",difficulty:"Beginner",
+desc:"Upgrade your tools and create your first base.",
+steps:[
+["Collect cobblestone","Mine at least 20 cobblestone."],
+["Craft tools","Make a stone pickaxe, axe, sword and shovel."],
+["Craft a furnace","Use 8 cobblestone."],
+["Build storage","Make chests and organize your items."],
+["Prepare your base","Place a bed, crafting table and torches."]
+]},
+{
+id:"house",title:"Build a Starter House",category:"Building",
+icon:"🏡",time:"12 min",difficulty:"Beginner",
+desc:"Build a proper starter house.",
+steps:[
+["Choose a location","Find a flat area near trees and water."],
+["Build the foundation","Make a rectangle around 7x9 blocks."],
+["Build walls","Make walls 4 blocks tall and add windows."],
+["Build the roof","Use stairs and slabs for a nice roof."],
+["Decorate","Add a bed, chests, furnace and crafting table."]
+]},
+{
+id:"food",title:"Build a Food Farm",category:"Farms",
+icon:"🥕",time:"9 min",difficulty:"Beginner",
+desc:"Create a reliable food source.",
+steps:[
+["Get seeds","Break grass to collect wheat seeds."],
+["Craft a hoe","Make a wooden or stone hoe."],
+["Prepare farmland","Till dirt next to water."],
+["Plant crops","Plant wheat seeds, carrots or potatoes."],
+["Harvest","Collect mature crops and replant."]
+]},
+{
+id:"iron",title:"Find Your First Iron",category:"Mining",
+icon:"⛏️",time:"8 min",difficulty:"Beginner",
+desc:"Find iron and craft important equipment.",
+steps:[
+["Prepare","Bring food, torches and a stone pickaxe."],
+["Explore caves","Find a cave or mine underground."],
+["Mine iron","Use a stone pickaxe or better."],
+["Smelt iron","Put raw iron into a furnace."],
+["Craft equipment","Make an iron pickaxe, shield and bucket."]
+]},
+{
+id:"diamonds",title:"Find Diamonds",category:"Mining",
+icon:"💎",time:"12 min",difficulty:"Intermediate",
+desc:"Find diamonds for stronger equipment.",
+steps:[
+["Prepare","Bring an iron pickaxe, food, torches and water bucket."],
+["Go deep","Explore deep underground where diamond ore is more common in modern versions."],
+["Watch for lava","Use water and move carefully around lava."],
+["Mine diamonds","Use an iron pickaxe or better."],
+["Craft a diamond pickaxe","Save at least three diamonds for this."]
+]},
+{
+id:"enchant",title:"Enchanting Setup",category:"Progression",
+icon:"📚",time:"10 min",difficulty:"Intermediate",
+desc:"Build an enchanting table and improve your gear.",
+steps:[
+["Get diamonds","Collect two diamonds."],
+["Get obsidian","Mine four obsidian using a diamond pickaxe."],
+["Craft a book","Use paper and leather."],
+["Craft the table","Combine the materials to make an enchanting table."],
+["Add bookshelves","Use up to 15 bookshelves around the table."],
+["Enchant equipment","Collect lapis lazuli and XP."]
+]},
+{
+id:"portal",title:"Build a Nether Portal",category:"Nether",
+icon:"🔥",time:"8 min",difficulty:"Intermediate",
+desc:"Open the way to the Nether.",
+steps:[
+["Mine obsidian","Collect at least 10 obsidian."],
+["Build the frame","Make a portal frame with a 2x3 inside opening."],
+["Craft flint and steel","Use one iron ingot and one flint."],
+["Light the portal","Use flint and steel on the frame."],
+["Prepare supplies","Bring food, blocks, armor and a shield."]
+]},
+{
+id:"fortress",title:"Find a Nether Fortress",category:"Nether",
+icon:"🏰",time:"12 min",difficulty:"Intermediate",
+desc:"Find a fortress and collect blaze rods.",
+steps:[
+["Mark your portal","Write down its coordinates."],
+["Explore the Nether","Travel carefully and mark your route."],
+["Find the fortress","Look for a large nether-brick structure."],
+["Find blazes","Explore the fortress carefully."],
+["Collect blaze rods","Defeat blazes and collect their rods."]
+]},
+{
+id:"pearls",title:"Collect Ender Pearls",category:"Progression",
+icon:"🟣",time:"10 min",difficulty:"Intermediate",
+desc:"Collect pearls for Eyes of Ender.",
+steps:[
+["Prepare","Bring armor, food and a shield."],
+["Find Endermen","Look for Endermen at night or in suitable Nether biomes."],
+["Fight carefully","Fight in a safe area."],
+["Collect pearls","Gather enough Ender Pearls."],
+["Save them","Keep your pearls safe for later."]
+]},
+{
+id:"villagers",title:"Villager Trading",category:"Progression",
+icon:"🧑‍🌾",time:"12 min",difficulty:"Intermediate",
+desc:"Use villagers to get emeralds and useful items.",
+steps:[
+["Find a village","Locate a village and protect its villagers."],
+["Place workstations","Use job-site blocks to give villagers professions."],
+["Trade crops","Farmers can trade certain crops for emeralds."],
+["Collect emeralds","Complete trades and save emeralds."],
+["Check equipment trades","Look for useful enchanted gear and books."]
+]},
+{
+id:"stronghold",title:"Find the Stronghold",category:"The End",
+icon:"🧭",time:"12 min",difficulty:"Advanced",
+desc:"Find the End portal using Eyes of Ender.",
+steps:[
+["Craft Eyes of Ender","Combine blaze powder and Ender Pearls."],
+["Throw an Eye","Watch which direction it travels."],
+["Follow it","Travel in that direction and throw another Eye."],
+["Find the entrance","Repeat until the Eye moves downward."],
+["Explore the stronghold","Find the portal room and light your route."]
+]},
+{
+id:"prep",title:"Prepare for the End",category:"The End",
+icon:"🛡️",time:"10 min",difficulty:"Advanced",
+desc:"Prepare for the Ender Dragon fight.",
+steps:[
+["Get armor","Bring strong armor and a shield."],
+["Get weapons","Bring a bow, arrows and sword."],
+["Bring supplies","Take food, blocks and water."],
+["Fill the portal","Place Eyes of Ender into empty portal frames."],
+["Check inventory","Make sure you have everything before entering."]
+]},
+{
+id:"dragon",title:"Defeat the Ender Dragon",category:"The End",
+icon:"🐉",time:"15 min",difficulty:"Advanced",
+desc:"Defeat the Ender Dragon and unlock the outer islands.",
+steps:[
+["Enter the End","Look around and make a safe path from the spawn platform."],
+["Destroy crystals","Break the End Crystals that heal the dragon."],
+["Avoid danger","Watch the dragon and stay away from the island edges."],
+["Attack the dragon","Use your bow while it flies and attack when it lands."],
+["Defeat it","Collect XP and locate the End gateway."]
+]},
+{
+id:"gateway",title:"Reach the Outer Islands",category:"The End",
+icon:"🌀",time:"10 min",difficulty:"Advanced",
+desc:"Travel to the outer End islands.",
+steps:[
+["Find the gateway","Look for the small bedrock gateway after the dragon fight."],
+["Enter","Use an Ender Pearl to get through the opening."],
+["Prepare","Bring blocks, food and a bow."],
+["Explore","Travel between the outer islands."],
+["Search for End Cities","Look for large purpur structures."]
+]},
+{
+id:"endcity",title:"Find an End City Ship",category:"The End",
+icon:"🏙️",time:"14 min",difficulty:"Advanced",
+desc:"Find an End Ship containing an Elytra.",
+steps:[
+["Find an End City","Look for tall structures made from purpur blocks."],
+["Watch for Shulkers","Be careful of their levitation effect."],
+["Search around the city","Look for a floating ship nearby."],
+["Reach the ship","Build a safe bridge to the ship."],
+["Find the Elytra","Look for the item frame inside the ship."]
+]},
+{
+id:"elytra",title:"GET YOUR ELYTRA!",category:"Elytra",
+icon:"🪽",time:"8 min",difficulty:"Final milestone",
+desc:"Claim your Elytra and learn how to glide.",
+steps:[
+["Take the Elytra","Remove it from the item frame on the End Ship."],
+["Return home","Keep it safe and return through the End gateway or exit route."],
+["Equip it","Place the Elytra in your chestplate slot."],
+["Start gliding","Jump from a safe height and press jump again while falling."],
+["Repair it","Use phantom membranes in an anvil or combine damaged Elytras."]
+]},
+{
+id:"rockets",title:"Craft Firework Rockets",category:"Elytra",
+icon:"🎆",time:"7 min",difficulty:"Final milestone",
+desc:"Make rockets to boost your Elytra flight.",
+steps:[
+["Get paper","Grow sugar cane and craft paper."],
+["Get gunpowder","Collect gunpowder."],
+["Craft rockets","Combine paper and gunpowder. One gunpowder makes a short-duration rocket."],
+["Boost while gliding","Use a rocket while flying to gain speed and height."],
+["Use safe rockets","Do not add firework stars to rockets used for boosting."]
+]},
+{
+id:"upgrade",title:"Upgrade Your Elytra",category:"Elytra",
+icon:"✨",time:"8 min",difficulty:"Final milestone",
+desc:"Add enchantments and protect your Elytra.",
+steps:[
+["Get an anvil","Craft an anvil using iron blocks and iron ingots."],
+["Add Unbreaking","Use an enchanted book to improve durability."],
+["Add Mending","Use a Mending book so XP repairs the Elytra."],
+["Keep backup gear","Carry a chestplate for dangerous ground exploration."],
+["Journey complete","You made it from a new world all the way to Elytra!"]
+]}
+];
+
+const categories=[
+"All","Survival","Building","Farms","Mining",
+"Progression","Nether","The End","Elytra"
+];
+
+let activeCategory="All";
+let currentTutorial=null;
+let completed=JSON.parse(localStorage.getItem("craftguide_done")||"[]");
+
+const $=id=>document.getElementById(id);
+
+function renderFilters(){
+$("filters").innerHTML=categories.map(c=>
+`<button class="filter ${c===activeCategory?"active":""}"
+onclick="setCategory('${c}')">${c}</button>`
+).join("");
+}
+
+function render(){
+const query=$("search").value.toLowerCase();
+
+const filtered=tutorials.filter(t=>
+(activeCategory==="All"||t.category===activeCategory)&&
+(t.title+" "+t.desc+" "+t.category).toLowerCase().includes(query)
+);
+
+$("grid").innerHTML=filtered.length?filtered.map(t=>`
+<div class="card">
+<div class="art">${t.icon}</div>
+<div class="card-content">
+<div class="tag">${t.category} · ${t.difficulty}</div>
+<h3>${t.title}</h3>
+<p>${t.desc}</p>
+${completed.includes(t.id)?'<div class="done">✓ COMPLETED</div>':''}
+<button onclick="openTutorial('${t.id}')">Open Tutorial →</button>
+</div>
+</div>
+`).join(""):"<p>No tutorials found</p>";
+
+updateProgress();
+}
+
+function setCategory(c){
+activeCategory=c;
+renderFilters();
+render();
+}
+
+function updateProgress(){
+completed=completed.filter(id=>tutorials.some(t=>t.id===id));
+const amount=completed.length;
+const percent=Math.round(amount/tutorials.length*100);
+
+$("percentage").textContent=percent+"%";
+$("bar").style.width=percent+"%";
+$("headerProgress").textContent=amount+" / "+tutorials.length+" completed";
+$("progressText").textContent=
+amount===tutorials.length
+?"Congratulations! You completed the entire journey!"
+:amount+" tutorials completed. Keep going!";
+}
+
+function openTutorial(id){
+const t=tutorials.find(x=>x.id===id);
+if(!t)return;
+
+currentTutorial=id;
+
+$("lessonCategory").textContent=t.category.toUpperCase();
+$("lessonTitle").textContent=t.title;
+$("lessonTime").textContent=t.time+" · "+t.difficulty;
+
+$("steps").innerHTML=t.steps.map((s,i)=>`
+<div class="step">
+<div class="number">${i+1}</div>
+<div>
+<h3>${s[0]}</h3>
+<p>${s[1]}</p>
+</div>
+</div>
+`).join("");
+
+$("completeCheck").checked=completed.includes(id);
+$("overlay").classList.add("show");
+document.body.style.overflow="hidden";
+}
+
+function closeLesson(){
+$("overlay").classList.remove("show");
+document.body.style.overflow="";
+}
+
+function toggleComplete(){
+if($("completeCheck").checked){
+if(!completed.includes(currentTutorial))
+completed.push(currentTutorial);
+}else{
+completed=completed.filter(x=>x!==currentTutorial);
+}
+
+localStorage.setItem("craftguide_done",JSON.stringify(completed));
+render();
+}
+
+function nextTutorial(){
+const index=tutorials.findIndex(t=>t.id===currentTutorial);
+const next=tutorials[(index+1)%tutorials.length];
+openTutorial(next.id);
+}
+
+$("search").addEventListener("input",render);
+
+renderFilters();
+render();
+</script>
+</body>
+</html>
